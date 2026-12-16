@@ -31,6 +31,7 @@ type Source = {
     selection: string;
     method: string[];
     provenance?: string;
+    produced_by?: string;
   };
   scenarios: { scenario_id: string; label: string; color: string; assumptions: string }[];
   lookups: {
@@ -161,6 +162,7 @@ async function main() {
       selection: m.selection,
       method: m.method,
       provenance: m.provenance ?? null,
+      producedBy: m.produced_by ?? null,
       raw: m,
       isCurrent: true,
     };

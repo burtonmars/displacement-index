@@ -41,6 +41,7 @@ export type DatasetInfo = {
   selection: string;
   method: string[];
   provenance: string | null;
+  producedBy: string | null;
 };
 
 export type SiteData = {

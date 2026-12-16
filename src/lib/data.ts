@@ -73,6 +73,7 @@ export async function getSiteData(): Promise<SiteData> {
       selection: dataset.selection,
       method: dataset.method,
       provenance: dataset.provenance,
+      producedBy: dataset.producedBy,
     },
     scenarios: scenarios.map((sc) => ({ id: sc.id as ScenarioId, label: sc.label, assumptions: sc.assumptions })),
     families: lookup(families),

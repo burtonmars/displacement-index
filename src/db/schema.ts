@@ -36,6 +36,8 @@ export const datasets = pgTable(
     selection: text("selection").notNull(),
     method: jsonb("method").$type<string[]>().notNull(),
     provenance: text("provenance"),
+    /** Who or what produced the estimates, e.g. the model that generated them. */
+    producedBy: text("produced_by"),
     /** Raw source metadata, kept whole so nothing is lost on import. */
     raw: jsonb("raw").notNull(),
     isCurrent: boolean("is_current").notNull().default(false),

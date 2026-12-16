@@ -23,7 +23,8 @@
       "Change only one technology path per alternative scenario. Earlier rollout dates stay fixed when they precede 2029, although the probability by 2036 can still change. An unchanged estimate means no material difference at this resolution.",
       "Do not add the two alternative effects. A combined AGI and robotics breakthrough has not been scored. Earlier self-service or mechanization alone does not meet the AI transition definition."
     ],
-    "provenance": "j001–j068 preserve original chart order, titles, times, likelihoods and hover explanations. Where the chart used a single shared point, its values and explanation are present for both scenarios. Robotics estimates for all jobs and all estimates for j069–j133 are new. Family, setting and primary barrier are editorial tags."
+    "provenance": "j001–j068 preserve original chart order, titles, times, likelihoods and hover explanations. Where the chart used a single shared point, its values and explanation are present for both scenarios. Robotics estimates for all jobs and all estimates for j069–j133 are new. Family, setting and primary barrier are editorial tags.",
+    "produced_by": "ChatGPT Astra 6.3"
   },
   "scenarios": [
     {
