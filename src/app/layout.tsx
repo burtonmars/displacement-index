@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Analytics } from "@vercel/analytics/next";
 import { Geist, Newsreader } from "next/font/google";
 import { getSiteData } from "@/lib/data";
 import "./globals.css";
@@ -7,7 +8,15 @@ import "./globals.css";
 const sans = Geist({ variable: "--font-sans-face", subsets: ["latin"] });
 const serif = Newsreader({ variable: "--font-serif-face", subsets: ["latin"], style: ["normal", "italic"] });
 
+// Absolute base for share-image URLs: the production domain on Vercel, localhost otherwise.
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  openGraph: { siteName: "The Displacement Index", type: "website" },
+  twitter: { card: "summary_large_image" },
   title: {
     default: "The Displacement Index",
     template: "%s · The Displacement Index",
@@ -61,6 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </Link>
           </div>
         </footer>
+        <Analytics />
       </body>
     </html>
   );

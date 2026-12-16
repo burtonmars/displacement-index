@@ -7,6 +7,11 @@ export const SCENARIO_META: Record<ScenarioId, { short: string; color: string; w
   robotics_2029: { short: "Robotics by 2029", color: "var(--series-3)", wash: "var(--series-3-wash)" },
 };
 
+/** "a 30%" but "an 80%" / "an 85%". */
+export function withArticle(pct: number): string {
+  return `${String(pct).startsWith("8") ? "an" : "a"} ${pct}%`;
+}
+
 /** Plain-language band for a subjective likelihood. */
 export function likelihoodWord(pct: number): string {
   if (pct >= 70) return "Likely";

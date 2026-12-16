@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { Scatter } from "@/components/Scatter";
 import { DotKey } from "@/components/Tooltip";
 import { getJobBySlug, getSiteData } from "@/lib/data";
-import { SCENARIO_META, likelihoodWord, signed, yearsEarlierText } from "@/lib/format";
+import { SCENARIO_META, likelihoodWord, signed, withArticle, yearsEarlierText } from "@/lib/format";
 import { SCENARIO_IDS } from "@/lib/types";
 
 export async function generateStaticParams() {
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/jobs/[slug]">): P
   const b = job.f.baseline;
   return {
     title: job.title,
-    description: `${job.title}: a ${b.pct}% chance that a typical employer can do the same work with ${data.dataset.thresholdPct}% fewer people by ${data.dataset.horizonYear}, under the baseline scenario.`,
+    description: `${job.title}: ${withArticle(b.pct)} chance that a typical employer can do the same work with ${data.dataset.thresholdPct}% fewer people by ${data.dataset.horizonYear}, under the baseline scenario.`,
   };
 }
 
@@ -79,8 +79,8 @@ async function JobContent({ params }: { params: PageProps<"/jobs/[slug]">["param
         <h1 className="font-serif text-4xl sm:text-5xl tracking-tight leading-tight">{job.title}</h1>
         {job.aliases.length > 0 && <p className="mt-3 text-ink-2">Also known as {job.aliases.join(", ")}</p>}
         <p className="mt-6 text-lg leading-relaxed">
-          On today’s trajectory, there’s a{" "}
-          <strong className="tabular">{b.pct}%</strong> chance a typical employer could do this work with at least{" "}
+          On today’s trajectory, there’s{" "}
+          <strong className="tabular">{withArticle(b.pct)}</strong> chance a typical employer could do this work with at least{" "}
           {dataset.thresholdPct}% fewer people by {dataset.horizonYear} —{" "}
           <span className="text-ink-2">{likelihoodWord(b.pct).toLowerCase()}</span>. The earliest credible adopters
           could get there around <span className="tabular">{b.label}</span>.
